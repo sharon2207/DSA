@@ -1,0 +1,11 @@
+Project Idea: “Task Manager with Priority (Using Heap + Graph concepts)”
+
+This simulates something like a mini project/task system:
+
+Tasks have priority (like urgent, normal)
+Tasks can depend on other tasks
+You process tasks in correct order
+🔹 Concepts used
+Heap (Priority Queue) → to pick highest priority task
+Graph (Adjacency List) → to manage dependencies
+Topological Sorting (Kahn’s Algorithm) → to process tasks correctly
