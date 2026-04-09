@@ -1,0 +1,78 @@
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <unordered_map>
+using namespace std;
+
+// Structure for Task
+struct Task {
+    int id;
+    int priority;
+
+    Task(int i, int p) {
+        id = i;
+        priority = p;
+    }
+};
+
+// Custom comparator for max heap
+struct Compare {
+    bool operator()(Task const& t1, Task const& t2) {
+        return t1.priority < t2.priority; // higher priority first
+    }
+};
+
+class TaskManager {
+    unordered_map<int, vector<int>> graph;
+    unordered_map<int, int> indegree;
+    priority_queue<Task, vector<Task>, Compare> pq;
+
+public:
+    void addTask(int id, int priority) {
+        indegree[id] = 0;
+        pq.push(Task(id, priority));
+    }
+
+    void addDependency(int u, int v) {
+        graph[u].push_back(v);
+        indegree[v]++;
+    }
+
+    void processTasks() {
+        priority_queue<Task, vector<Task>, Compare> temp = pq;
+
+        while (!temp.empty()) {
+            Task t = temp.top();
+            temp.pop();
+
+            if (indegree[t.id] == 0) {
+                cout << "Processing Task " << t.id 
+                     << " (Priority: " << t.priority << ")" << endl;
+
+                for (int neighbor : graph[t.id]) {
+                    indegree[neighbor]--;
+                }
+            }
+        }
+    }
+};
+
+int main() {
+    TaskManager tm;
+
+    // Adding tasks (id, priority)
+    tm.addTask(1, 2);
+    tm.addTask(2, 5);
+    tm.addTask(3, 3);
+    tm.addTask(4, 4);
+
+    // Dependencies (u → v means u must be done before v)
+    tm.addDependency(1, 3);
+    tm.addDependency(2, 3);
+    tm.addDependency(3, 4);
+
+    cout << "Task Execution Order:\n";
+    tm.processTasks();
+
+    return 0;
+}
